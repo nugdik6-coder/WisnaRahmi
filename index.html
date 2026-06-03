@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 🤍</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+
+    <audio id="bgm" src="music.mp3" loop></audio>
+
+    <div id="loading-screen" class="screen">
+        <div class="loading-container">
+            <div class="heart-loading-container">
+                <i class="ri-heart-fill heart-empty"></i>
+                <div class="heart-fill-wrapper">
+                    <i class="ri-heart-fill heart-filled"></i>
+                </div>
+            </div>
+            <div class="loading-bar-bg">
+                <div class="loading-bar-fill" id="loading-bar"></div>
+            </div>
+            <p>Tunggu bentar ya sayang...</p>
+        </div>
+    </div>
+
+    <div id="page-1" class="screen hidden">
+        <div class="hero-bg" style="background-image: url('bg.png');"></div>
+        <div class="hero-overlay"></div>
+        
+        <button id="btn-next-page1" class="btn-arrow">
+            <i class="ri-arrow-right-line"></i>
+        </button>
+    </div>
+
+    <div id="page-2" class="screen hidden sunset-gradient">
+        <div class="particles-bg" id="particles-gallery"></div>
+        <h2 class="title-text">My Lovely Girl✨</h2>
+        
+        <div class="gallery-container">
+            <button id="btn-prev-photo" class="nav-btn"><i class="ri-arrow-left-s-line"></i></button>
+            <div class="slider" id="polaroid-slider">
+                </div>
+            <button id="btn-next-photo" class="nav-btn"><i class="ri-arrow-right-s-line"></i></button>
+        </div>
+
+        <button id="btn-to-game" class="btn-main hidden">Lanjut!!!</button>
+    </div>
+
+    <div id="page-3" class="screen hidden sunset-gradient">
+        <div class="particles-bg" id="particles-game"></div>
+        <div class="game-header">
+            <h2>Catch My Love! 💖</h2>
+            <p>Tangkap Cinta Aku Sayaangggg!!!!</p>
+            <div class="score-board">Score: <span id="score">0</span>/20</div>
+        </div>
+
+        <div id="game-area"></div>
+
+        <div id="secret-message" class="modal hidden">
+            <div class="modal-content">
+                <h3>Happy Birthday Ya Sayang! 🎉</h3>
+                <p>Makasih ya udah jadi bagian terbaik dari hari-hari aku. Semoga di umur yang baru ini kamu makin bahagia, makin sukses, dan tetep sayang terus sama aku. I love you sooo fucking mucchhhhh🤍</p>
+                <button id="btn-restart" class="btn-main">Mulai dari Awal</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

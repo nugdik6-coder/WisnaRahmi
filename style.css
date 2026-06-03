@@ -1,0 +1,458 @@
+:root {
+    --blue-sky: #839bc2;
+    --sunset-pink: #d99a91;
+    --sunset-orange: #d1b49e;
+    --sand: #c9bca6;
+    --faded-pink: rgba(255, 182, 193, 0.7);
+    --text-dark: #3a4750;
+    --text-light: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    overflow: hidden; /* Biar ngga bisa di-scroll ke bawah */
+    background-color: var(--blue-sky);
+}
+
+.screen {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.05);
+}
+
+.sunset-gradient {
+    background: linear-gradient(135deg, var(--blue-sky), var(--sunset-pink), var(--sunset-orange));
+    background-size: 200% 200%;
+    animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- LOADING SCREEN --- */
+#loading-screen {
+    background-color: var(--blue-sky);
+    z-index: 100;
+}
+
+.loading-container {
+    text-align: center;
+    color: var(--text-light);
+}
+
+.heart-loading-container {
+    position: relative;
+    font-size: 5rem;
+    margin-bottom: 20px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+}
+
+.heart-empty {
+    color: rgba(255, 255, 255, 0.3);
+    position: absolute;
+}
+
+.heart-fill-wrapper {
+    position: absolute;
+    bottom: 0;
+    height: 0%; /* Akan dianimasikan di JS */
+    overflow: hidden;
+    transition: height 0.1s linear;
+}
+
+.heart-filled {
+    color: var(--sunset-pink);
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.loading-bar-bg {
+    width: 250px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.loading-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--sunset-pink);
+    border-radius: 20px;
+    transition: width 0.1s linear;
+}
+
+/* --- PAGE 1: HERO --- */
+.hero-bg {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: absolute;
+    z-index: -2;
+}
+
+.hero-overlay {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.3));
+    position: absolute;
+    z-index: -1;
+}
+
+.btn-arrow {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--faded-pink);
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.btn-arrow:hover {
+    background-color: var(--sunset-pink);
+    transform: translateX(5px);
+}
+
+/* --- PAGE 2: GALLERY --- */
+.title-text {
+    color: white;
+    font-family: 'Caveat', cursive;
+    font-size: 3rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+.gallery-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 60vh;
+    position: relative;
+    z-index: 10;
+}
+
+.slider {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.polaroid {
+    position: absolute;
+    width: 240px;
+    height: 320px; /* Rasio 3:4 */
+    background: white;
+    padding: 12px 12px 50px 12px;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    user-select: none;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* State Polaroid */
+.polaroid.active {
+    transform: translateX(0) scale(1.2);
+    z-index: 5;
+    opacity: 1;
+    filter: blur(0);
+}
+
+.polaroid.next-1 {
+    transform: translateX(180px) scale(0.9) rotate(5deg);
+    z-index: 4;
+    opacity: 0.6;
+    filter: blur(4px);
+}
+
+.polaroid.next-2 {
+    transform: translateX(320px) scale(0.7) rotate(10deg);
+    z-index: 3;
+    opacity: 0.3;
+    filter: blur(8px);
+}
+
+.polaroid.prev-1 {
+    transform: translateX(-180px) scale(0.9) rotate(-5deg);
+    z-index: 4;
+    opacity: 0; /* Sengaja dibuat hilang ke kiri sesuai request fokus ke kanan */
+    pointer-events: none;
+}
+
+.polaroid.hidden-item {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.5);
+}
+
+.nav-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 20;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: rgba(255,255,255,0.4);
+}
+
+.btn-main {
+    margin-top: 30px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    background-color: white;
+    color: var(--sunset-pink);
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    transition: 0.3s;
+    z-index: 10;
+}
+
+.btn-main:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* --- PAGE 3: GAME --- */
+.game-header {
+    text-align: center;
+    color: white;
+    z-index: 10;
+    margin-top: 40px;
+    position: absolute;
+    top: 0;
+}
+
+.game-header h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 3rem;
+}
+
+.score-board {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-top: 10px;
+    background: rgba(255,255,255,0.2);
+    padding: 5px 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+}
+
+#game-area {
+    width: 100%;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+}
+
+.falling-heart {
+    position: absolute;
+    font-size: 2rem;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.1s;
+    animation: floatDown linear forwards;
+    filter: drop-shadow(0 0 10px rgba(255,182,193,0.8));
+}
+
+.falling-heart:active {
+    transform: scale(1.5);
+}
+
+@keyframes floatDown {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+}
+
+/* Modal Pesan Rahasia */
+.modal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: opacity 0.5s;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 90%;
+    width: 400px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    transform: translateY(0);
+    animation: popUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-content h3 {
+    color: var(--sunset-pink);
+    font-family: 'Caveat', cursive;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    color: var(--text-dark);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+@keyframes popUp {
+    0% { transform: scale(0.8) translateY(50px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Partikel Romantis di Background */
+.particles-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: twinkle linear infinite;
+}
+
+@keyframes twinkle {
+    0% { transform: translateY(0) scale(1); opacity: 0.2; }
+    50% { opacity: 0.8; box-shadow: 0 0 10px white; }
+    100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+}
+
+/* --- RESPONSIVE BUAT HP & IPAD (Layar lebih kecil dari 768px) --- */
+@media screen and (max-width: 768px) {
+    /* Ngecilin ukuran font biar gak menuhin layar */
+    .title-text {
+        font-size: 2.2rem;
+        text-align: center;
+        padding: 0 15px;
+    }
+    
+    .game-header h2 {
+        font-size: 2.2rem;
+    }
+
+    .heart-loading-container {
+        font-size: 4rem;
+    }
+
+    /* Ngecilin polaroid & jarak gesernya biar muat di layar HP */
+    .polaroid {
+        width: 180px;
+        height: 240px; 
+        padding: 10px 10px 40px 10px;
+    }
+
+    .polaroid.next-1 {
+        transform: translateX(120px) scale(0.9) rotate(5deg);
+    }
+
+    .polaroid.next-2 {
+        transform: translateX(200px) scale(0.7) rotate(10deg);
+    }
+
+    .polaroid.prev-1 {
+        transform: translateX(-120px) scale(0.9) rotate(-5deg);
+    }
+
+    /* Benerin tombol panah di polaroid biar gampang dipencet */
+    .nav-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+        margin: 0 5px;
+    }
+
+    /* Nyesuain ukuran pop up pesan terakhir */
+    .modal-content {
+        padding: 25px;
+        width: 85%;
+    }
+
+    .modal-content h3 {
+        font-size: 2rem;
+    }
+}
